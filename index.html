@@ -1273,6 +1273,7 @@ document.getElementById('fabAdd').addEventListener('click', () => {
   document.getElementById('inputPlanStart').value = fmtDateTimeLocal(start);
   setDurationMinutes('inputPlanDuration', 'planDurationTotalDisplay', 60);
   taskOverlay.classList.add('show');
+  taskOverlay.querySelector('.modal').scrollTop = 0; // 前回のスクロール位置を引き継がず、常に一番上から表示
 });
 document.getElementById('cancelTaskBtn').addEventListener('click', () => taskOverlay.classList.remove('show'));
 
@@ -1587,6 +1588,7 @@ function openActualModal(id){
   setDurationMinutes('inputActualDuration', 'actualDurationTotalDisplay', durationMin);
   updateActualNowNote();
   actualOverlay.classList.add('show');
+  actualOverlay.querySelector('.modal').scrollTop = 0;
 }
 
 document.getElementById('saveActualBtn').addEventListener('click', () => {
@@ -2099,6 +2101,7 @@ function openEditModal(t){
   }
   document.getElementById('inputDueDate').value = t.planDateOnly || '';
   taskOverlay.classList.add('show');
+  taskOverlay.querySelector('.modal').scrollTop = 0; // 前回のスクロール位置を引き継がず、常に一番上から表示
 }
 
 /* ---------- ガントチャート描画 ---------- */
